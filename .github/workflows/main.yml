@@ -16,4 +16,6 @@ jobs:
 
       - name: Get changes
         id: getchanges
-        run: git diff --name-only ${{ github.event.before }} ${{ github.event.after }}
+        run: |
+          test=$(git diff --name-only ${{ github.event.before }} ${{ github.event.after }})
+          echo "$test"
