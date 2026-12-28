@@ -5,13 +5,25 @@ on:
     paths:
       - 'weblog/**'
 jobs:
-  weblog-update:
+  check-updates:
     runs-on: ubuntu-latest
+    outputs:
+      changedfiles: ${{ steps.getchanges.outputs.changedfiles }}
     steps:
       - name: Checkout
+        id: checkout
         uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
       - name: Get changes
-        run: git diff --name-only ${{ github.event.before }} ${{ github.event.after }}
+        id: getchanges
+        run: changedfiles=$(git diff --name-only ${{ github.event.before }} ${{ github.event.after }}) >> "$GITHUB_OUTPUT"
+  
+  post-rss:
+    runs-on: ubuntu-latest
+    needs: check-updates
+    steps:
+      - env:
+        changedfiles: ${{needs.check-updates.outputs.changedfile}}
+        run: echo "${changedfiles}" 
