@@ -7,8 +7,6 @@ on:
 jobs:
   job1:
     runs-on: ubuntu-latest
-    outputs:
-      output1: ${{ steps.getchanges.outputs.test }}
     steps:
       - name: Checkout
         id: checkout
@@ -18,12 +16,4 @@ jobs:
 
       - name: Get changes
         id: getchanges
-        run: test=$(git diff --name-only ${{ github.event.before }} ${{ github.event.after }}) >> "$GITHUB_OUTPUT"
-  
-  job2:
-    runs-on: ubuntu-latest
-    needs: job1
-    steps:
-      - env:
-          OUTPUT1: ${{needs.check-updates.outputs.output1}}
-        run: echo "$OUTPUT1" 
+        run: git diff --name-only ${{ github.event.before }} ${{ github.event.after }})
