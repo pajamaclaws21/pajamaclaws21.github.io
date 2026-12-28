@@ -18,4 +18,4 @@ jobs:
         id: getchanges
         run: |
           changes=$(git diff --name-only ${{ github.event.before }} ${{ github.event.after }})
-          echo "$changes"
+          echo "https://pajamaclaws.net/weblog/$changes"
