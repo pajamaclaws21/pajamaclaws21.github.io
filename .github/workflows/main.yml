@@ -5,10 +5,10 @@ on:
     paths:
       - 'weblog/**'
 jobs:
-  check-updates:
+  job1:
     runs-on: ubuntu-latest
     outputs:
-      changedfiles: ${{ steps.getchanges.outputs.changedfiles }}
+      output1: ${{ steps.getchanges.outputs.test }}
     steps:
       - name: Checkout
         id: checkout
@@ -18,12 +18,12 @@ jobs:
 
       - name: Get changes
         id: getchanges
-        run: changedfiles=$(git diff --name-only ${{ github.event.before }} ${{ github.event.after }}) >> "$GITHUB_OUTPUT"
+        run: test=$(git diff --name-only ${{ github.event.before }} ${{ github.event.after }}) >> "$GITHUB_OUTPUT"
   
-  post-rss:
+  job2:
     runs-on: ubuntu-latest
-    needs: check-updates
+    needs: job1
     steps:
       - env:
-        changedfiles: ${{needs.check-updates.outputs.changedfile}}
-        run: echo "${changedfiles}" 
+          OUTPUT1: ${{needs.check-updates.outputs.output1}}
+        run: echo "$OUTPUT1" 
